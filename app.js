@@ -38,6 +38,21 @@ if(sz&&si){var karty=$$('.proj',si),licz=$('#licz'),cz=$('#czysc'),brak=$('#brak
  cz.addEventListener('click',function(){sz.reset();filtruj()});
  if(wb)wb.addEventListener('click',function(){cala=true;filtruj()});
  addEventListener('resize',filtruj);filtruj()}
+/* porównanie wizualizacja / realizacja */
+$$('.cmp').forEach(function(c){var r=$('input',c);if(!r)return;
+ function ust(){c.style.setProperty('--s',r.value+'%')}
+ r.addEventListener('input',ust);ust()});
+/* baner główny: przy 2+ banerach przewija co 7 s (pauza po najechaniu i przy ograniczonym ruchu) */
+var hs=$('.hs');
+if(hs){var sl=$$('.sl',hs),kr=$$('.hs-nav button',hs),hi=0,ht=null,
+ spok=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function idz(n){hi=(n+sl.length)%sl.length;sl.forEach(function(s,i){var on=i===hi;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')});
+  kr.forEach(function(b,i){b.classList.toggle('on',i===hi)})}
+ function start(){if(sl.length<2||spok)return;stop();ht=setInterval(function(){idz(hi+1)},7000)}
+ function stop(){if(ht){clearInterval(ht);ht=null}}
+ kr.forEach(function(b,i){b.addEventListener('click',function(){idz(i);start()})});
+ hs.addEventListener('mouseenter',stop);hs.addEventListener('mouseleave',start);
+ hs.addEventListener('focusin',stop);hs.addEventListener('focusout',start);start()}
 /* galeria na podstronie projektu */
 var gl=$('.gal-gl');
 if(gl){var gi=$('img',gl);

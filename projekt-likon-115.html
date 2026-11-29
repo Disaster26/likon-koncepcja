@@ -426,6 +426,98 @@ a.zdj{cursor:pointer}
 .cookies .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cookies a{color:var(--g)}
 @media(max-width:860px){.cookies{bottom:76px}}
+
+/* baner główny: slider, gotowy na kilka banerów */
+.hs{background:var(--g);color:#DCE0EE;position:relative;padding:0;overflow:hidden}
+.hs-tor{display:grid}
+.hs .sl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.hs .sl.on{opacity:1;visibility:visible}
+.hs .sl .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(32px,4.4vw,96px);align-items:center;padding:clamp(44px,4.6vw,88px) 0 clamp(84px,8vw,140px)}
+.hs .kicker{font:600 clamp(15px,1vw,17px)/1.3 Hanken,Arial,sans-serif;color:#AEB5CF;margin:0 0 18px;padding-left:46px;position:relative}
+.hs .kicker::before{content:"";position:absolute;left:0;top:50%;width:32px;height:3px;background:var(--k);transform:rotate(-30deg)}
+.hs h1,.hs h2{color:#fff;font-size:clamp(40px,4.6vw,84px);font-stretch:115%;line-height:1.02;max-width:9em}
+.hs .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,2.6vw,44px)}
+.hs .skos{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(34px,4.4vw,72px);display:block;pointer-events:none}
+.hs-nav{position:absolute;left:0;right:0;bottom:clamp(44px,5vw,84px);display:flex;gap:10px;z-index:3;width:var(--w);margin:0 auto}
+.hs-nav button{width:34px;height:6px;border:0;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.hs-nav button.on{background:var(--k)}
+.cmp{--s:50%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:var(--gd);box-shadow:0 26px 70px rgba(5,9,26,.45);user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp img.l{z-index:1;clip-path:inset(0 calc(100% - var(--s)) 0 0)}
+.cmp .tag{position:absolute;top:16px;z-index:3;padding:7px 12px;background:rgba(18,26,61,.84);color:#fff;font:700 12px/1 Archivo,"Archivo fb",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+.cmp .tl{left:16px}.cmp .tr{right:16px}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--s);width:2px;margin-left:-1px;background:#fff;z-index:2;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.cmp .uch{position:absolute;left:var(--s);top:50%;width:54px;height:54px;border-radius:50%;background:var(--k);border:2px solid #fff;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cmp .uch svg{width:26px;height:26px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:4;cursor:ew-resize;touch-action:pan-y}
+.cmp input:focus-visible~.uch{outline:3px solid #fff;outline-offset:3px}
+.cmp-p{font-size:14px;color:#AEB5CF;margin:12px 0 0}
+@media(max-width:900px){.hs .sl .wrap{grid-template-columns:1fr;gap:22px;padding:26px 0 54px}.hs h1,.hs h2{font-size:clamp(32px,8.6vw,46px)}.hs .kicker{margin-bottom:12px}.hs .cta{margin-top:20px}.hs .cta .btn{flex:1 1 0;padding:0 12px}.cmp .tag{top:10px;padding:6px 8px;font-size:10px;letter-spacing:.06em}.cmp .tl{left:10px}.cmp .tr{right:10px}.cmp .uch{width:44px;height:44px}}
+/* etapy budowy */
+.et3{list-style:none;padding:0;margin:clamp(40px,4vw,64px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px);text-align:center}
+.et3 li{position:relative;display:flex;flex-direction:column;align-items:center}
+.et3 li+li::before{content:"";position:absolute;top:calc(clamp(120px,10vw,160px)/2 - 1px);right:calc(50% + clamp(120px,10vw,160px)/2 + 24px);width:calc(100% - clamp(120px,10vw,160px) - 48px + clamp(24px,3vw,56px));height:3px;background:var(--g)}
+.et3 .ik{width:clamp(120px,10vw,160px);height:clamp(120px,10vw,160px);border-radius:50%;background:var(--tlo);display:grid;place-items:center}
+.et3 .ik svg{width:52%;height:52%}
+.et3 h3{font-size:clamp(22px,1.7vw,28px);margin-top:22px}
+.et3 p{color:var(--m);font-size:16.5px;margin:6px 0 0}
+.et3 .czas{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--k);color:#fff;font:700 clamp(17px,1.2vw,20px)/1 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:108%;padding:12px 22px;border-radius:999px}
+.et3 .czas svg{width:22px;height:22px}
+@media(max-width:760px){.et3{grid-template-columns:1fr;gap:0;text-align:left}.et3 li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--l)}.et3 li+li::before{display:none}.et3 .ik{width:84px;height:84px;grid-row:1/4}.et3 h3{margin-top:0;font-size:21px}.et3 p{font-size:15px;margin-top:2px}.et3 .czas{justify-self:start;margin-top:8px;padding:8px 14px;font-size:15px}.et3 .czas svg{width:18px;height:18px}}
+/* projekty: trzy w rzędzie, lista jeden pod drugim */
+@media(min-width:1001px){.siatka.trzy{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;overflow:visible}}
+@media(max-width:1000px){.siatka.trzy{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,440px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.siatka.trzy>*{scroll-snap-align:start}}
+.wiecej-c{display:flex;justify-content:center;margin-top:clamp(28px,3vw,44px)}
+@media(min-width:701px){.siatka.lista{grid-template-columns:1fr;grid-auto-flow:row;overflow:visible;gap:22px}
+.siatka.lista .proj{flex-direction:row}
+.siatka.lista .proj .zdj{flex:0 0 44%;aspect-ratio:3/2;align-self:center}
+.siatka.lista .proj .tx{padding:clamp(24px,2.4vw,40px) clamp(24px,2.6vw,48px)}
+.siatka.lista .proj h3{font-size:clamp(26px,2vw,34px)}
+.siatka.lista .proj dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.siatka.lista .proj .cena b{font-size:34px}}
+@media(min-width:701px) and (max-width:1000px){.siatka.lista .proj dl{grid-template-columns:1fr 1fr}}
+@media(min-width:1001px){.siatka.lista .proj .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-content:center}
+.siatka.lista .proj h3,.siatka.lista .proj .pok{grid-column:1}
+.siatka.lista .proj .cena{grid-column:2;grid-row:1/3;margin:0;padding:0;align-items:flex-end;text-align:right}
+.siatka.lista .proj .cena b::before{left:auto;right:0;transform:rotate(30deg);transform-origin:100% 0}
+.siatka.lista .proj dl{grid-column:1/-1;margin-top:22px}
+.siatka.lista .proj .zap{grid-column:1/-1;margin-top:20px}}
+@media(min-width:761px){.et3 h3{margin-bottom:18px}.et3 p{margin:-12px 0 18px}.et3 .czas{margin-top:auto}}
+/* dlaczego my */
+.dm{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.7fr);background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--l),0 18px 50px rgba(27,38,84,.09)}
+.dm-l{background:var(--g);position:relative;padding:clamp(36px,3.6vw,64px);display:flex;align-items:center;overflow:hidden;min-height:280px}
+.dm-l::after{content:"";position:absolute;left:0;bottom:0;width:62%;height:34%;background:var(--k);clip-path:polygon(0 38%,100% 0,78% 100%,0 100%)}
+.dm-l h2{color:#fff;font-size:clamp(42px,4.4vw,80px);font-stretch:115%;line-height:1;position:relative;z-index:1}
+.dm-l h2 span{display:block}
+.dm-lista{list-style:none;margin:0;padding:clamp(16px,2vw,32px) clamp(22px,3.4vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,56px)}
+.dm-lista li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--l)}
+.dm-lista li:nth-last-child(-n+2){border-bottom:0}
+.dm-lista svg{width:52px;height:52px}
+.dm-lista p{margin:0;font:700 clamp(17px,1.15vw,20px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+@media(max-width:1200px){.dm-lista{grid-template-columns:1fr}.dm-lista li:nth-last-child(2){border-bottom:1px solid var(--l)}}
+@media(max-width:800px){.dm{grid-template-columns:1fr}.dm-l{min-height:0;padding:34px 24px 64px}.dm-l::after{height:44px;width:70%}.dm-l h2{font-size:clamp(38px,11vw,52px)}.dm-l h2 span{display:inline}.dm-lista{padding:6px 20px 10px}.dm-lista li{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0}.dm-lista svg{width:44px;height:44px}}
+/* opinie: trzy zdjęcia */
+.op3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:clamp(32px,3vw,48px)}
+.op3 .opinia{background:#fff}
+@media(max-width:900px){.op3{grid-template-columns:1fr}}
+.fb-c{text-align:center;margin-top:clamp(28px,3vw,44px)}
+/* podstrona projektu: duży rzut, 3 banery, doradcy */
+.galeria .gal-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rzut-b{margin:clamp(20px,2vw,32px) 0 0;background:#fff;border:1px solid var(--l);border-radius:3px;padding:clamp(16px,2vw,32px)}
+.rzut-b figcaption{font:700 clamp(19px,1.4vw,24px) Archivo,"Archivo fb",Arial,sans-serif;font-stretch:110%;color:var(--g);margin-bottom:14px}
+.rzut-b button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.rzut-b img{width:100%;height:auto;display:block}
+.b3-s{padding:clamp(56px,6vw,104px) 0}
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px)}
+.b3>div{background:rgba(255,255,255,.06);border-top:3px solid var(--k);padding:clamp(24px,2.4vw,40px);border-radius:3px}
+.b3 .ik{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;margin-bottom:22px}
+.b3 .ik svg{width:44px;height:44px}
+.b3 h2{font-size:clamp(23px,1.7vw,30px);color:#fff}
+.b3 p{margin-top:12px;color:#C9CFE2;font-size:17px;line-height:1.6}
+@media(max-width:900px){.b3{grid-template-columns:1fr}}
+.dor-pp{margin-top:clamp(48px,5vw,80px)}
+.dor-pp h3{font-size:clamp(26px,2.2vw,36px)}
+.dor-pp .doradcy-d{margin-top:24px}
 </style>
 </head>
 <body>
@@ -471,26 +563,31 @@ a.zdj{cursor:pointer}
    <div class="gal-mini">
     <button type="button" class="on" data-gl="img/p115-1-duze.webp" data-i="0" aria-label="Wizualizacja od frontu"><img src="img/p115-1-640.webp" width="640" height="427" alt="" loading="lazy"></button>
     <button type="button" data-gl="img/p115-2-duze.webp" data-i="1" aria-label="Wizualizacja, druga strona domu"><img src="img/p115-2-640.webp" width="640" height="427" alt="" loading="lazy"></button>
-    <button type="button" class="rz" data-gl="img/p115-rzut.webp" data-i="2" aria-label="Rzut i wymiary"><img src="img/p115-rzut.webp" width="1200" height="848" alt="" loading="lazy"></button>
    </div>
+   <figure class="rzut-b">
+    <figcaption>Rzut i wymiary</figcaption>
+    <button type="button" data-zdj="[{&quot;src&quot;: &quot;img/p115-1-duze.webp&quot;, &quot;alt&quot;: &quot;Likon 115 - wizualizacja od frontu&quot;}, {&quot;src&quot;: &quot;img/p115-2-duze.webp&quot;, &quot;alt&quot;: &quot;Likon 115 - wizualizacja, druga strona domu&quot;}, {&quot;src&quot;: &quot;img/p115-rzut.webp&quot;, &quot;alt&quot;: &quot;Likon 115 - rzut i wymiary&quot;}]" data-i="2" aria-label="Likon 115 - powiększ rzut"><img src="img/p115-rzut.webp" width="1200" height="848" alt="Likon 115 - rzut i wymiary" loading="lazy"></button>
+   </figure>
   </div>
   <aside class="karta">
    <h2 style="font-size:clamp(26px,2vw,34px)">Likon 115</h2>
    <p class="pok">salon + 4 sypialnie</p>
    <dl><div><dt>Powierzchnia netto</dt><dd>115 m²</dd></div><div><dt>Powierzchnia użytkowa</dt><dd>115 m²</dd></div><div><dt>Powierzchnia zabudowy</dt><dd>138 m²</dd></div><div><dt>Pokoje</dt><dd>salon + 4 sypialnie</dd></div><div><dt>Garaż</dt><dd>bez garażu</dd></div><div><dt>Styl</dt><dd>klasyczny</dd></div><div><dt>Kąt nachylenia dachu</dt><dd>30°</dd></div><div><dt>Minimalne wymiary działki</dt><dd>22,3 x 16,9 m</dd></div></dl>
-   <div class="cena"><b>541 600 zł</b><span>brutto, koszt prac budowlanych według zakresu w PDF</span></div>
+   <div class="cena"><b>541 600 zł</b><span>brutto</span></div>
    <div class="akcje">
-    <a class="btn" href="#zapytanie">Zapytaj o ten projekt</a>
-    <a class="btn o" href="pliki/zakres-prac-dom-parterowy.pdf" target="_blank" rel="noopener">Zakres prac budowlanych (PDF)</a>
+    <a class="btn o" href="pliki/zakres-prac-dom-parterowy.pdf" target="_blank" rel="noopener">Zakres prac budowlanych</a>
+    <a class="btn" href="#zapytanie">Zapytaj o projekt</a>
     <a class="btn g" href="tel:+48503781593"><svg><use href="#i-tel"/></svg>503 781 593</a>
    </div>
-   <p class="uw">Cena z cennika LIKON, stan na 23.11.2026. Projekt dopasujemy do Państwa działki bez opłat.</p>
+   <p class="uw">Cena uwzględnia standardowy zakres prac opisany w „Zakres prac budowlanych” i może różnić się w zależności od lokalizacji inwestycji.</p>
   </aside>
  </div>
- <div class="wrap opis">
-  <div><h3>Ściany z fabryki Praefa</h3><p>Ściany Likon 115 powstają w zakładach Praefa, skrojone pod ten projekt, w czasie gdy na działce wylewamy płytę fundamentową. Montaż ścian trwa kilka godzin.</p></div>
-  <div><h3>Jedna ekipa do końca</h3><p>Płyta fundamentowa, ściany, kominy, więźba i pokrycie dachu, okna i drzwi, docieplenie ok. 15 cm z elewacją oraz instalacje z kotłem i grzejnikami. <a href="budowa-krok-po-kroku.html">Zobacz etapy budowy</a>.</p></div>
-  <div><h3>Zmiany w projekcie</h3><p>Układ pomieszczeń, okna czy elewację można zmienić. Keramzyt da się ciąć i wiercić, więc drobne zmiany są możliwe nawet po wyprodukowaniu ściany.</p></div>
+</section>
+<section class="ciemna b3-s">
+ <div class="wrap b3">
+  <div><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h24v32H6Z"/><path d="M12 16h12M12 23h12M12 30h7"/><path d="M42 14 28 34l-5 2 1-5 14-20Z" stroke="#991E3E"/></svg></span><h2>Zmiany w projekcie</h2><p>Każdy dom możemy dostosować do Twoich potrzeb. Możemy zmienić układ funkcjonalny pomieszczeń, sposób ogrzewania, a także wielkość i rodzaj okien. Zależy nam, aby Twój dom odpowiadał Twoim oczekiwaniom.</p></div>
+  <div><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24a7 7 0 0 1 14 0Z M17 23a7 7 0 0 1 14 0Z M31 24a7 7 0 0 1 14 0Z"/><path d="M17 23a7 7 0 0 1 14 0Z" stroke="#991E3E"/><circle cx="10" cy="28" r="3.5"/><circle cx="24" cy="27" r="3.5"/><circle cx="38" cy="28" r="3.5"/><path d="M3 42v-2a7 7 0 0 1 14 0v2M17 42v-3a7 7 0 0 1 14 0v3M31 42v-2a7 7 0 0 1 14 0v2"/></svg></span><h2>Jedna ekipa montażowa</h2><p>Wszystkie prace związane z montażem ścian, dachu, stropu, stolarki okiennej czy elewacją budynku wykonuje jedna, doświadczona ekipa. Jedynie płytę fundamentową i instalacje wykonują nasi sprawdzeni podwykonawcy, z którymi współpracujemy od wielu lat.</p></div>
+  <div><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="9" width="34" height="31" rx="3"/><path d="M12 5v8M21 5v8M30 5v8M4 17h34"/></g><text x="21" y="34" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="12" fill="#991E3E">4-5</text><circle cx="38" cy="38" r="8" fill="#991E3E"/><path d="M34.5 38l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>Krótki czas budowy</h2><p>Budowa od rozpoczęcia montażu do zakończenia prac zajmuje nam zazwyczaj 4-5 tygodni. Lata doświadczeń pozwoliły nam dopracować każdy etap pracy, dzięki czemu unikamy wielu błędów i niepotrzebnych poprawek.</p></div>
  </div>
 </section>
 <section class="szara" id="zapytanie-sekcja">
@@ -520,13 +617,21 @@ a.zdj{cursor:pointer}
     <p class="ok" role="status">To podgląd strony: po wdrożeniu formularz będzie wysyłał zapytania na biuro@likon.com.pl, a pytający dostanie potwierdzenie na swój adres.</p>
    </form>
  </div>
+ <div class="wrap dor-pp">
+  <h3>Doradcy regionalni</h3>
+  <div class="doradcy-d">
+   <div><h3>Mazowieckie</h3><a href="tel:+48530114338">530 114 338</a><a href="mailto:plonsk@likon.com.pl">plonsk@likon.com.pl</a><p>Doradca regionalny LIKON</p></div>
+   <div><h3>Śląskie</h3><a href="tel:+48503781593">503 781 593</a><a href="mailto:biuro@likon.com.pl">biuro@likon.com.pl</a><p>Doradca regionalny LIKON</p></div>
+   <div><h3>Wielkopolska i Dolny Śląsk</h3><a href="tel:+48508087300">508 087 300</a><a href="mailto:info@likon.com.pl">info@likon.com.pl</a><p>Doradca regionalny LIKON</p></div>
+  </div>
+ </div>
 </section>
 <section>
  <div class="wrap">
   <div class="naglowek"><div><svg class="dach" viewBox="0 0 92 30" aria-hidden="true"><path d="M2 22 40 8 66 2 52 14 40 26Z" fill="currentColor"/><path d="M68 4l20 24" stroke="#991E3E" stroke-width="3.2" fill="none"/></svg><h2>Podobne projekty</h2></div><a class="btn g" href="projekty.html">Wszystkie projekty</a></div>
-  <div class="siatka cala" style="margin-top:36px">
+  <div class="siatka trzy" style="margin-top:36px">
    <article class="proj" data-m="115" data-s="4" data-styl="modern">
-    <a class="zdj" href="projekt-likon-115-modern.html" aria-label="Likon 115 Modern - zobacz projekt"><img src="img/p115m-1-640.webp" srcset="img/p115m-1-640.webp 640w, img/p115m-1-960.webp 960w" sizes="(max-width: 600px) 84vw, (max-width: 1000px) 44vw, (max-width: 1700px) 30vw, 420px" width="640" height="427" alt="Likon 115 Modern - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
+    <a class="zdj" href="projekt-likon-115-modern.html" aria-label="Likon 115 Modern - zobacz projekt"><img src="img/p115m-1-640.webp" srcset="img/p115m-1-640.webp 640w, img/p115m-1-960.webp 960w" sizes="(max-width: 1000px) 86vw, 31vw" width="640" height="427" alt="Likon 115 Modern - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
     <div class="tx">
      <h3><a href="projekt-likon-115-modern.html">Likon 115 Modern</a></h3>
      <p class="pok">salon + 4 sypialnie</p>
@@ -536,7 +641,7 @@ a.zdj{cursor:pointer}
     </div>
    </article>
    <article class="proj" data-m="116.6" data-s="3" data-styl="modern">
-    <a class="zdj" href="projekt-likon-116-modern.html" aria-label="Likon 116 Modern - zobacz projekt"><img src="img/p116m-1-640.webp" srcset="img/p116m-1-640.webp 640w, img/p116m-1-960.webp 960w" sizes="(max-width: 600px) 84vw, (max-width: 1000px) 44vw, (max-width: 1700px) 30vw, 420px" width="640" height="427" alt="Likon 116 Modern - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
+    <a class="zdj" href="projekt-likon-116-modern.html" aria-label="Likon 116 Modern - zobacz projekt"><img src="img/p116m-1-640.webp" srcset="img/p116m-1-640.webp 640w, img/p116m-1-960.webp 960w" sizes="(max-width: 1000px) 86vw, 31vw" width="640" height="427" alt="Likon 116 Modern - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
     <div class="tx">
      <h3><a href="projekt-likon-116-modern.html">Likon 116 Modern</a></h3>
      <p class="pok">salon + 3 sypialnie</p>
@@ -546,23 +651,13 @@ a.zdj{cursor:pointer}
     </div>
    </article>
    <article class="proj" data-m="110" data-s="3" data-styl="klas">
-    <a class="zdj" href="projekt-likon-110.html" aria-label="Likon 110 - zobacz projekt"><img src="img/p110-1-640.webp" srcset="img/p110-1-640.webp 640w, img/p110-1-960.webp 960w" sizes="(max-width: 600px) 84vw, (max-width: 1000px) 44vw, (max-width: 1700px) 30vw, 420px" width="640" height="427" alt="Likon 110 - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
+    <a class="zdj" href="projekt-likon-110.html" aria-label="Likon 110 - zobacz projekt"><img src="img/p110-1-640.webp" srcset="img/p110-1-640.webp 640w, img/p110-1-960.webp 960w" sizes="(max-width: 1000px) 86vw, 31vw" width="640" height="427" alt="Likon 110 - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
     <div class="tx">
      <h3><a href="projekt-likon-110.html">Likon 110</a></h3>
      <p class="pok">salon + 3 sypialnie</p>
      <dl><div><dt>pow. netto</dt><dd>110 m²</dd></div><div><dt>pow. zabudowy</dt><dd>128 m²</dd></div><div><dt>min. działka</dt><dd>21,3 x 17,6 m</dd></div><div><dt>dach</dt><dd>30°</dd></div></dl>
      <div class="cena"><b>512 800 zł</b><span>brutto, prace budowlane</span></div>
      <a class="zap" href="projekt-likon-110.html">Zobacz projekt <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-   </article>
-   <article class="proj" data-m="120.2" data-s="4" data-styl="modern">
-    <a class="zdj" href="projekt-likon-120-modern.html" aria-label="Likon 120 Modern - zobacz projekt"><img src="img/p120m-1-640.webp" srcset="img/p120m-1-640.webp 640w, img/p120m-1-960.webp 960w" sizes="(max-width: 600px) 84vw, (max-width: 1000px) 44vw, (max-width: 1700px) 30vw, 420px" width="640" height="427" alt="Likon 120 Modern - wizualizacja domu" loading="lazy"><span>wizualizacje i rzut</span></a>
-    <div class="tx">
-     <h3><a href="projekt-likon-120-modern.html">Likon 120 Modern</a></h3>
-     <p class="pok">salon + 4 sypialnie</p>
-     <dl><div><dt>pow. netto</dt><dd>120,2 m²</dd></div><div><dt>pow. zabudowy</dt><dd>147 m²</dd></div><div><dt>min. działka</dt><dd>24,35 x 16,8 m</dd></div><div><dt>dach</dt><dd>30°</dd></div></dl>
-     <div class="cena"><b>633 600 zł</b><span>brutto, prace budowlane</span></div>
-     <a class="zap" href="projekt-likon-120-modern.html">Zobacz projekt <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
    </article>
   </div>
@@ -572,7 +667,7 @@ a.zdj{cursor:pointer}
 <footer>
  <div class="wrap">
   <div class="kol">
-   <div><b>LIKON</b><span>„tradycyjne” domy w 8 tygodni</span><span>ul. Przewóz 34, 30-716 Kraków</span></div>
+   <div><b>LIKON</b><span>„tradycyjne” domy w 8 tygodni</span></div>
    <div><b>Kontakt</b><a href="tel:+48503781593">503 781 593</a><a href="tel:+48603522204">603 522 204</a><a href="mailto:biuro@likon.com.pl">biuro@likon.com.pl</a></div>
    <div><b>Oferta</b><a href="projekty.html">Projekty i ceny</a><a href="technologia-praefa.html">Technologia Praefa</a><a href="budowa-krok-po-kroku.html">Jak budujemy</a><a href="pytania-i-odpowiedzi.html">Pytania i odpowiedzi</a></div>
    <div><b>Informacje</b><a href="realizacje.html">Realizacje</a><a href="kontakt.html">Kontakt i doradcy</a><a href="https://www.facebook.com/likondomy" rel="noopener" target="_blank">Facebook</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></div>

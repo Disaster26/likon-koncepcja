@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow" data-podglad>
-<title>Kontakt i doradcy regionalni - LIKON Kraków, ul. Przewóz 34</title>
-<meta name="description" content="Kontakt z LIKON: dział sprzedaży 503 781 593 i 603 522 204, biuro@likon.com.pl, centrala ul. Przewóz 34 w Krakowie. Doradcy regionalni: mazowieckie, śląskie, Wielkopolska i Dolny Śląsk.">
-<meta property="og:title" content="Kontakt i doradcy regionalni - LIKON Kraków, ul. Przewóz 34">
-<meta property="og:description" content="Kontakt z LIKON: dział sprzedaży 503 781 593 i 603 522 204, biuro@likon.com.pl, centrala ul. Przewóz 34 w Krakowie. Doradcy regionalni: mazowieckie, śląskie, Wielkopolska i Dolny Śląsk.">
+<title>Kontakt i doradcy regionalni - LIKON Kraków</title>
+<meta name="description" content="Kontakt z LIKON: dział sprzedaży 503 781 593 i 603 522 204, biuro@likon.com.pl. Doradcy regionalni: mazowieckie, śląskie, Wielkopolska i Dolny Śląsk.">
+<meta property="og:title" content="Kontakt i doradcy regionalni - LIKON Kraków">
+<meta property="og:description" content="Kontakt z LIKON: dział sprzedaży 503 781 593 i 603 522 204, biuro@likon.com.pl. Doradcy regionalni: mazowieckie, śląskie, Wielkopolska i Dolny Śląsk.">
 <meta property="og:image" content="img/hero-1280.webp">
 <meta name="theme-color" content="#1B2654">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 36 100 46'%3E%3Cpath d='M33 45 69 51 96 41 87 50 78 60 69 70 58 77 43 78.5 55 64 42 63.5 35 47Z' fill='%231B2654'/%3E%3Cpath d='M96.6 46 115.6 78.4' stroke='%23991E3E' stroke-width='4'/%3E%3C/svg%3E">
@@ -426,6 +426,98 @@ a.zdj{cursor:pointer}
 .cookies .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cookies a{color:var(--g)}
 @media(max-width:860px){.cookies{bottom:76px}}
+
+/* baner główny: slider, gotowy na kilka banerów */
+.hs{background:var(--g);color:#DCE0EE;position:relative;padding:0;overflow:hidden}
+.hs-tor{display:grid}
+.hs .sl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.hs .sl.on{opacity:1;visibility:visible}
+.hs .sl .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(32px,4.4vw,96px);align-items:center;padding:clamp(44px,4.6vw,88px) 0 clamp(84px,8vw,140px)}
+.hs .kicker{font:600 clamp(15px,1vw,17px)/1.3 Hanken,Arial,sans-serif;color:#AEB5CF;margin:0 0 18px;padding-left:46px;position:relative}
+.hs .kicker::before{content:"";position:absolute;left:0;top:50%;width:32px;height:3px;background:var(--k);transform:rotate(-30deg)}
+.hs h1,.hs h2{color:#fff;font-size:clamp(40px,4.6vw,84px);font-stretch:115%;line-height:1.02;max-width:9em}
+.hs .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,2.6vw,44px)}
+.hs .skos{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(34px,4.4vw,72px);display:block;pointer-events:none}
+.hs-nav{position:absolute;left:0;right:0;bottom:clamp(44px,5vw,84px);display:flex;gap:10px;z-index:3;width:var(--w);margin:0 auto}
+.hs-nav button{width:34px;height:6px;border:0;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.hs-nav button.on{background:var(--k)}
+.cmp{--s:50%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:var(--gd);box-shadow:0 26px 70px rgba(5,9,26,.45);user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp img.l{z-index:1;clip-path:inset(0 calc(100% - var(--s)) 0 0)}
+.cmp .tag{position:absolute;top:16px;z-index:3;padding:7px 12px;background:rgba(18,26,61,.84);color:#fff;font:700 12px/1 Archivo,"Archivo fb",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+.cmp .tl{left:16px}.cmp .tr{right:16px}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--s);width:2px;margin-left:-1px;background:#fff;z-index:2;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.cmp .uch{position:absolute;left:var(--s);top:50%;width:54px;height:54px;border-radius:50%;background:var(--k);border:2px solid #fff;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cmp .uch svg{width:26px;height:26px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:4;cursor:ew-resize;touch-action:pan-y}
+.cmp input:focus-visible~.uch{outline:3px solid #fff;outline-offset:3px}
+.cmp-p{font-size:14px;color:#AEB5CF;margin:12px 0 0}
+@media(max-width:900px){.hs .sl .wrap{grid-template-columns:1fr;gap:22px;padding:26px 0 54px}.hs h1,.hs h2{font-size:clamp(32px,8.6vw,46px)}.hs .kicker{margin-bottom:12px}.hs .cta{margin-top:20px}.hs .cta .btn{flex:1 1 0;padding:0 12px}.cmp .tag{top:10px;padding:6px 8px;font-size:10px;letter-spacing:.06em}.cmp .tl{left:10px}.cmp .tr{right:10px}.cmp .uch{width:44px;height:44px}}
+/* etapy budowy */
+.et3{list-style:none;padding:0;margin:clamp(40px,4vw,64px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px);text-align:center}
+.et3 li{position:relative;display:flex;flex-direction:column;align-items:center}
+.et3 li+li::before{content:"";position:absolute;top:calc(clamp(120px,10vw,160px)/2 - 1px);right:calc(50% + clamp(120px,10vw,160px)/2 + 24px);width:calc(100% - clamp(120px,10vw,160px) - 48px + clamp(24px,3vw,56px));height:3px;background:var(--g)}
+.et3 .ik{width:clamp(120px,10vw,160px);height:clamp(120px,10vw,160px);border-radius:50%;background:var(--tlo);display:grid;place-items:center}
+.et3 .ik svg{width:52%;height:52%}
+.et3 h3{font-size:clamp(22px,1.7vw,28px);margin-top:22px}
+.et3 p{color:var(--m);font-size:16.5px;margin:6px 0 0}
+.et3 .czas{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:var(--k);color:#fff;font:700 clamp(17px,1.2vw,20px)/1 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:108%;padding:12px 22px;border-radius:999px}
+.et3 .czas svg{width:22px;height:22px}
+@media(max-width:760px){.et3{grid-template-columns:1fr;gap:0;text-align:left}.et3 li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--l)}.et3 li+li::before{display:none}.et3 .ik{width:84px;height:84px;grid-row:1/4}.et3 h3{margin-top:0;font-size:21px}.et3 p{font-size:15px;margin-top:2px}.et3 .czas{justify-self:start;margin-top:8px;padding:8px 14px;font-size:15px}.et3 .czas svg{width:18px;height:18px}}
+/* projekty: trzy w rzędzie, lista jeden pod drugim */
+@media(min-width:1001px){.siatka.trzy{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;overflow:visible}}
+@media(max-width:1000px){.siatka.trzy{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,440px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.siatka.trzy>*{scroll-snap-align:start}}
+.wiecej-c{display:flex;justify-content:center;margin-top:clamp(28px,3vw,44px)}
+@media(min-width:701px){.siatka.lista{grid-template-columns:1fr;grid-auto-flow:row;overflow:visible;gap:22px}
+.siatka.lista .proj{flex-direction:row}
+.siatka.lista .proj .zdj{flex:0 0 44%;aspect-ratio:3/2;align-self:center}
+.siatka.lista .proj .tx{padding:clamp(24px,2.4vw,40px) clamp(24px,2.6vw,48px)}
+.siatka.lista .proj h3{font-size:clamp(26px,2vw,34px)}
+.siatka.lista .proj dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.siatka.lista .proj .cena b{font-size:34px}}
+@media(min-width:701px) and (max-width:1000px){.siatka.lista .proj dl{grid-template-columns:1fr 1fr}}
+@media(min-width:1001px){.siatka.lista .proj .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-content:center}
+.siatka.lista .proj h3,.siatka.lista .proj .pok{grid-column:1}
+.siatka.lista .proj .cena{grid-column:2;grid-row:1/3;margin:0;padding:0;align-items:flex-end;text-align:right}
+.siatka.lista .proj .cena b::before{left:auto;right:0;transform:rotate(30deg);transform-origin:100% 0}
+.siatka.lista .proj dl{grid-column:1/-1;margin-top:22px}
+.siatka.lista .proj .zap{grid-column:1/-1;margin-top:20px}}
+@media(min-width:761px){.et3 h3{margin-bottom:18px}.et3 p{margin:-12px 0 18px}.et3 .czas{margin-top:auto}}
+/* dlaczego my */
+.dm{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.7fr);background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--l),0 18px 50px rgba(27,38,84,.09)}
+.dm-l{background:var(--g);position:relative;padding:clamp(36px,3.6vw,64px);display:flex;align-items:center;overflow:hidden;min-height:280px}
+.dm-l::after{content:"";position:absolute;left:0;bottom:0;width:62%;height:34%;background:var(--k);clip-path:polygon(0 38%,100% 0,78% 100%,0 100%)}
+.dm-l h2{color:#fff;font-size:clamp(42px,4.4vw,80px);font-stretch:115%;line-height:1;position:relative;z-index:1}
+.dm-l h2 span{display:block}
+.dm-lista{list-style:none;margin:0;padding:clamp(16px,2vw,32px) clamp(22px,3.4vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,56px)}
+.dm-lista li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--l)}
+.dm-lista li:nth-last-child(-n+2){border-bottom:0}
+.dm-lista svg{width:52px;height:52px}
+.dm-lista p{margin:0;font:700 clamp(17px,1.15vw,20px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+@media(max-width:1200px){.dm-lista{grid-template-columns:1fr}.dm-lista li:nth-last-child(2){border-bottom:1px solid var(--l)}}
+@media(max-width:800px){.dm{grid-template-columns:1fr}.dm-l{min-height:0;padding:34px 24px 64px}.dm-l::after{height:44px;width:70%}.dm-l h2{font-size:clamp(38px,11vw,52px)}.dm-l h2 span{display:inline}.dm-lista{padding:6px 20px 10px}.dm-lista li{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0}.dm-lista svg{width:44px;height:44px}}
+/* opinie: trzy zdjęcia */
+.op3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:clamp(32px,3vw,48px)}
+.op3 .opinia{background:#fff}
+@media(max-width:900px){.op3{grid-template-columns:1fr}}
+.fb-c{text-align:center;margin-top:clamp(28px,3vw,44px)}
+/* podstrona projektu: duży rzut, 3 banery, doradcy */
+.galeria .gal-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rzut-b{margin:clamp(20px,2vw,32px) 0 0;background:#fff;border:1px solid var(--l);border-radius:3px;padding:clamp(16px,2vw,32px)}
+.rzut-b figcaption{font:700 clamp(19px,1.4vw,24px) Archivo,"Archivo fb",Arial,sans-serif;font-stretch:110%;color:var(--g);margin-bottom:14px}
+.rzut-b button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.rzut-b img{width:100%;height:auto;display:block}
+.b3-s{padding:clamp(56px,6vw,104px) 0}
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px)}
+.b3>div{background:rgba(255,255,255,.06);border-top:3px solid var(--k);padding:clamp(24px,2.4vw,40px);border-radius:3px}
+.b3 .ik{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;margin-bottom:22px}
+.b3 .ik svg{width:44px;height:44px}
+.b3 h2{font-size:clamp(23px,1.7vw,30px);color:#fff}
+.b3 p{margin-top:12px;color:#C9CFE2;font-size:17px;line-height:1.6}
+@media(max-width:900px){.b3{grid-template-columns:1fr}}
+.dor-pp{margin-top:clamp(48px,5vw,80px)}
+.dor-pp h3{font-size:clamp(26px,2.2vw,36px)}
+.dor-pp .doradcy-d{margin-top:24px}
 </style>
 </head>
 <body>
@@ -468,12 +560,11 @@ a.zdj{cursor:pointer}
  <div class="wrap kontakt">
   <div>
    <svg class="dach" viewBox="0 0 92 30" aria-hidden="true"><path d="M2 22 40 8 66 2 52 14 40 26Z" fill="currentColor"/><path d="M68 4l20 24" stroke="#991E3E" stroke-width="3.2" fill="none"/></svg>
-   <h2 style="font-size:clamp(28px,2.4vw,40px)">Centrala i dział sprzedaży</h2>
+   <h2 style="font-size:clamp(28px,2.4vw,40px)">Dział sprzedaży</h2>
    <div class="dane">
     <a href="tel:+48503781593"><span>Dział sprzedaży</span><b>503 781 593</b></a>
     <a href="tel:+48603522204"><span>Dział sprzedaży</span><b>603 522 204</b></a>
     <a href="mailto:biuro@likon.com.pl"><span>E-mail</span><b>biuro@likon.com.pl</b></a>
-    <div><span>Centrala</span><b>ul. Przewóz 34, 30-716 Kraków</b></div>
    </div>
   </div>
    <form id="zapytanie" class="zapytanie" style="background:var(--tlo);box-shadow:none" novalidate>
@@ -504,16 +595,11 @@ a.zdj{cursor:pointer}
   </div>
  </div>
 </section>
-<section style="padding-top:0;background:var(--tlo)">
- <div class="wrap">
-  <div class="mapa" id="mapa" data-src="https://www.google.com/maps?q=Przew%C3%B3z+34,+30-716+Krak%C3%B3w&amp;z=15&amp;output=embed" style="margin-top:0"><div class="zg"><b style="color:var(--g);font-size:19px">Centrala LIKON: ul. Przewóz 34, Kraków</b><span>Mapa Google wczyta się po kliknięciu (łączy się z serwerami Google).</span><button class="btn" type="button" id="pokaz-mape">Pokaż mapę dojazdu</button></div></div>
- </div>
-</section>
 </main>
 <footer>
  <div class="wrap">
   <div class="kol">
-   <div><b>LIKON</b><span>„tradycyjne” domy w 8 tygodni</span><span>ul. Przewóz 34, 30-716 Kraków</span></div>
+   <div><b>LIKON</b><span>„tradycyjne” domy w 8 tygodni</span></div>
    <div><b>Kontakt</b><a href="tel:+48503781593">503 781 593</a><a href="tel:+48603522204">603 522 204</a><a href="mailto:biuro@likon.com.pl">biuro@likon.com.pl</a></div>
    <div><b>Oferta</b><a href="projekty.html">Projekty i ceny</a><a href="technologia-praefa.html">Technologia Praefa</a><a href="budowa-krok-po-kroku.html">Jak budujemy</a><a href="pytania-i-odpowiedzi.html">Pytania i odpowiedzi</a></div>
    <div><b>Informacje</b><a href="realizacje.html">Realizacje</a><a href="kontakt.html">Kontakt i doradcy</a><a href="https://www.facebook.com/likondomy" rel="noopener" target="_blank">Facebook</a><a href="polityka-prywatnosci.html">Polityka prywatności</a></div>
@@ -534,7 +620,7 @@ a.zdj{cursor:pointer}
 
 <div class="cookies" id="cookies" hidden role="region" aria-label="Pliki cookies"><p>Używamy plików cookies niezbędnych do działania strony. Za Państwa zgodą także statystyk i mapy Google. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</p><button class="btn g" type="button" data-cookies="tak">Akceptuję</button><button class="btn o" type="button" data-cookies="nie">Tylko niezbędne</button></div>
 <script>try{if(false&&!localStorage.getItem('likon-cookies'))document.getElementById('cookies').hidden=false}catch(e){if(false)document.getElementById('cookies').hidden=false}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "LIKON sp. z o.o.", "url": "https://likon.com.pl/", "telephone": "+48503781593", "email": "biuro@likon.com.pl", "image": "https://likon.com.pl/img/hero-1280.webp", "address": {"@type": "PostalAddress", "streetAddress": "ul. Przewóz 34", "postalCode": "30-716", "addressLocality": "Kraków", "addressCountry": "PL"}, "sameAs": ["https://www.facebook.com/likondomy"], "description": "Parterowe domy z prefabrykatów keramzytowych w systemie Praefa. Projekt bez opłat, jedna ekipa od płyty fundamentowej po instalacje."}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://likon.com.pl/"}, {"@type": "ListItem", "position": 2, "name": "Kontakt i doradcy", "item": "https://likon.com.pl/kontakt.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "LIKON sp. z o.o.", "url": "https://likon.com.pl/", "telephone": "+48503781593", "email": "biuro@likon.com.pl", "image": "https://likon.com.pl/img/hero-1280.webp", "address": {"@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL"}, "sameAs": ["https://www.facebook.com/likondomy"], "description": "Parterowe domy z prefabrykatów keramzytowych w systemie Praefa. Projekt bez opłat, jedna ekipa od płyty fundamentowej po instalacje."}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://likon.com.pl/"}, {"@type": "ListItem", "position": 2, "name": "Kontakt i doradcy", "item": "https://likon.com.pl/kontakt.html"}]}]</script>
 <script defer src="app.js"></script>
 </body>
 </html>
