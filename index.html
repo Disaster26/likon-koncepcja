@@ -442,6 +442,7 @@ a.zdj{cursor:pointer}
 .hs-nav{position:absolute;left:0;right:0;bottom:clamp(44px,5vw,84px);display:flex;gap:10px;z-index:3;width:var(--w);margin:0 auto}
 .hs-nav button{width:34px;height:6px;border:0;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
 .hs-nav button.on{background:var(--k)}
+@media(max-width:900px){.hs:has(.hs-nav) .sl .wrap{padding-bottom:84px}}
 .cmp{--s:50%;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:var(--gd);box-shadow:0 26px 70px rgba(5,9,26,.45);user-select:none;-webkit-user-select:none}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp img.l{z-index:1;clip-path:inset(0 calc(100% - var(--s)) 0 0)}
@@ -557,7 +558,7 @@ a.zdj{cursor:pointer}
 </header>
 
 <main id="start">
-<section class="hs" aria-label="Baner główny" data-n="1">
+<section class="hs" aria-label="Baner główny" data-n="2">
  <div class="hs-tor">
   <div class="sl on" data-i="0">
    <div class="wrap">
@@ -577,7 +578,22 @@ a.zdj{cursor:pointer}
     </div>
    </div>
   </div>
+  <div class="sl" data-i="1" aria-hidden="true">
+   <div class="wrap">
+    <div class="tx">
+     <h2>Nowoczesna bryła w stylu Modern.</h2>
+     <div class="cta"><a class="btn" href="projekt-likon-116-modern.html">Zobacz projekt</a></div>
+    </div>
+    <div>
+     <div class="cmp jedno">
+      <img class="r" src="img/p116m-1-duze.webp" srcset="img/p116m-1-960.webp 960w, img/p116m-1-duze.webp 1536w" sizes="(max-width: 900px) 92vw, 56vw" width="1536" height="1024" alt="Likon 116 Modern - wizualizacja domu" loading="lazy">
+     </div>
+     <p class="cmp-p">Wizualizacja projektu Likon 116 Modern, 116,6 m², salon + 3 sypialnie.</p>
+    </div>
+   </div>
+  </div>
  </div>
+ <div class="hs-nav wrap"><button type="button" data-i="0" aria-label="Baner 1" class="on"></button><button type="button" data-i="1" aria-label="Baner 2"></button></div>
  <svg class="skos" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 0 16 100 2 100 20Z" fill="#fff"/><path d="M0 16 100 2" stroke="#991E3E" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/></svg>
 </section>
 
