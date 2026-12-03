@@ -429,8 +429,10 @@ a.zdj{cursor:pointer}
 .pas-cta .ph-cta{margin-top:0}
 .wiecej-l{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
 .faq-full{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
-.faq h2.gr{font-size:clamp(22px,1.7vw,28px);margin:40px 0 4px}
+.faq h2.gr{display:flex;align-items:center;gap:16px;font-size:clamp(25px,2vw,32px);margin:clamp(48px,4.5vw,72px) 0 0;padding:0 0 16px;border-bottom:2px solid var(--g)}
+.faq h2.gr::before{content:"";flex:none;width:36px;height:4px;border-radius:2px;background:var(--k)}
 .faq h2.gr:first-child{margin-top:0}
+@media(max-width:900px){.faq-full{grid-template-columns:1fr}.faq-full aside{order:2;padding-top:8px}}
 .mapa{position:relative}
 .mapa .zg{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;font-size:16px}
 .mapa .zg .btn{background:var(--g)}

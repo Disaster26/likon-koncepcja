@@ -429,8 +429,10 @@ a.zdj{cursor:pointer}
 .pas-cta .ph-cta{margin-top:0}
 .wiecej-l{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
 .faq-full{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
-.faq h2.gr{font-size:clamp(22px,1.7vw,28px);margin:40px 0 4px}
+.faq h2.gr{display:flex;align-items:center;gap:16px;font-size:clamp(25px,2vw,32px);margin:clamp(48px,4.5vw,72px) 0 0;padding:0 0 16px;border-bottom:2px solid var(--g)}
+.faq h2.gr::before{content:"";flex:none;width:36px;height:4px;border-radius:2px;background:var(--k)}
 .faq h2.gr:first-child{margin-top:0}
+@media(max-width:900px){.faq-full{grid-template-columns:1fr}.faq-full aside{order:2;padding-top:8px}}
 .mapa{position:relative}
 .mapa .zg{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;font-size:16px}
 .mapa .zg .btn{background:var(--g)}
@@ -622,7 +624,7 @@ a.zdj{cursor:pointer}
  <div class="wrap">
   <ol class="okr"><li><a href="index.html">Strona główna</a></li><li aria-current="page">Pytania i odpowiedzi</li></ol>
   <h1>Pytania i odpowiedzi</h1>
-  <p class="lead">Najczęstsze pytania o dom z prefabrykatów keramzytowych. Jeśli czegoś tu brakuje, doradca odpowie przez telefon.</p>
+  <p class="lead">Masz pytania dotyczące budowy domu z keramzytu? Zebraliśmy odpowiedzi na najczęstsze z nich, aby ułatwić Ci podjęcie decyzji.</p>
  </div>
  <svg class="skos" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 0 16 100 2 100 20Z" fill="#fff"/><path d="M0 16 100 2" stroke="#991E3E" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/></svg>
 </section>
@@ -631,9 +633,9 @@ a.zdj{cursor:pointer}
   <aside>
    <svg class="dach" viewBox="0 0 84 40" width="84" height="40" aria-hidden="true"><path d="M5 35 43 6" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M46 7.5 79 35" stroke="#991E3E" stroke-width="3.6" stroke-linecap="round" fill="none"/></svg>
    <h2 style="font-size:clamp(28px,2.4vw,40px)">Nie ma tu Państwa pytania?</h2>
-   <p class="lead">Dział sprzedaży odpowiada od poniedziałku do piątku.</p>
+   <p class="lead">Zapraszamy do kontaktu od poniedziałku do piątku.</p>
    <a class="btn" href="tel:+48503781593"><svg><use href="#i-tel"/></svg>503 781 593</a>
-   <p style="margin-top:14px"><a href="kontakt.html#zapytanie" style="font-weight:700;color:var(--k)">albo napisz zapytanie</a></p>
+   <p style="margin-top:14px"><a href="kontakt.html#zapytanie" style="font-weight:700;color:var(--k)">Lub napisz do nas</a></p>
   </aside>
   <div class="lista" style="border-top:0">
    <h2 class="gr">Budowa i terminy</h2>
