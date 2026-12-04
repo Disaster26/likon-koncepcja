@@ -613,6 +613,24 @@ a.zdj{cursor:pointer}
 @media(min-width:1101px){.por2-nag{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:40px;font:700 20px/1.2 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:108%}.por2-nag span{padding:0 clamp(20px,2vw,30px)}.por2-nag span:nth-child(2){color:var(--k)}.por2-nag span:nth-child(3){color:var(--g)}.por2{margin-top:12px}.por2 .lk>b,.por2 .mu>b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.por2 p{margin-top:0}}
 @media(max-width:1100px){.por2>li{grid-template-columns:1fr 1fr}.por2 .cz{grid-column:1/-1}}
 @media(max-width:640px){.por2>li{grid-template-columns:1fr;gap:10px}.por2 .cz{grid-template-columns:auto auto minmax(0,1fr)}.por2 .cz .ik-k{width:52px}.por2 .nr{width:38px;height:38px;font-size:16px}}
+/* uwagi 04.12 18:40: mniejsze przerwy między sekcjami */
+section{padding:clamp(56px,6vw,96px) 0}
+/* ikony 1:1 z grafik klienta (img/ik), cały rysunek widoczny */
+img.ikp{display:block;object-fit:contain;max-width:none}
+.ik-k img.ikp{width:68%;height:68%}
+.por2 .cz .ik-k img.ikp{width:74%;height:74%}
+.et3 .ik img.ikp{width:74%;height:74%}
+.b3 .ik img.ikp{width:50px;height:50px}
+.dm-lista li{grid-template-columns:84px minmax(0,1fr)}
+.dm-lista li>img.ikp{width:84px;height:64px}
+@media(max-width:800px){.dm-lista li{grid-template-columns:64px minmax(0,1fr)}.dm-lista li>img.ikp{width:64px;height:50px}}
+@media(max-width:760px){.et3 .ik img.ikp{width:76%;height:76%}}
+/* karty w siatce: wspólna ramka 3:2, wizualizacja w całości (do góry), tekst kart na jednej wysokości */
+.siatka:not(.lista) .proj .zdj{aspect-ratio:3/2!important;background:#fff}
+.siatka:not(.lista) .proj .zdj img{object-fit:contain;object-position:50% 0}
+.siatka.lista .proj .zdj img{object-fit:contain}
+/* Kontakt: doradcy dosunięci do dołu formularza */
+@media(min-width:901px){.k3>.dor-blok{align-self:end}}
 </style>
 </head>
 <body>
