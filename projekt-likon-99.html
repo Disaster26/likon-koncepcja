@@ -549,6 +549,29 @@ a.zdj{cursor:pointer}
 .dm-lista li{grid-template-columns:60px minmax(0,1fr);gap:20px}
 .dm-lista svg{width:56px;height:56px;display:block;justify-self:center}
 @media(max-width:800px){.dach{width:68px;height:33px;margin-bottom:12px}.dm-lista li{grid-template-columns:48px minmax(0,1fr);gap:14px}.dm-lista svg{width:46px;height:46px}}
+/* uwagi 04.12: karty projektów w proporcji wizualizacji (dom nie jest ucinany po bokach) */
+.proj .zdj{aspect-ratio:16/9}
+.proj .zdj img{object-position:50% 60%}
+.siatka.lista .proj .zdj{aspect-ratio:16/9}
+.real .rp{padding:16px 22px 18px;font:700 clamp(17px,1.2vw,19px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+@media(min-width:901px){.kontakt.k3{grid-template-rows:auto 1fr;row-gap:0}.k3>form{grid-column:2;grid-row:1/span 2}.k3>.dor-blok{grid-column:1;grid-row:2}}
+.dor-l-h{font-size:clamp(24px,1.9vw,30px);margin-top:clamp(32px,3vw,44px)}
+.dor-l-p{color:var(--m);margin-top:8px;font-size:17px}
+.dor-l{margin-top:14px;border-top:1px solid var(--l)}
+.dor-l>div{padding:14px 0;border-bottom:1px solid var(--l);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.dor-l h3{font-size:18px;grid-column:1/-1}
+.dor-l a{font-weight:700;color:var(--g);text-decoration:none;font-size:17px}
+.dor-l a:hover{color:var(--k)}
+.dor-l p{display:none}
+@media(max-width:520px){.dor-l>div{grid-template-columns:1fr}}
+/* uwagi 04.12: ikony w jednakowych kołach, ciągła linia etapów, hasła technologii w równej kolumnie */
+.dm-lista li{grid-template-columns:64px minmax(0,1fr)}
+.dm-lista li>svg{width:64px;height:64px;padding:10px;box-sizing:border-box;border-radius:50%;background:var(--tlo)}
+@media(max-width:800px){.dm-lista li{grid-template-columns:52px minmax(0,1fr)}.dm-lista li>svg{width:52px;height:52px;padding:8px}}
+.z7 .ik-k svg,.tp4 .ik-k svg,.etapy .ik-k svg,.por2 .ik-k svg{width:60%;height:60%}
+.etapy>li:not(:last-child) .lew::after{margin-top:0;margin-bottom:calc(-1 * clamp(26px,3vw,40px))}
+@media(max-width:600px){.etapy>li:not(:last-child) .lew::after{margin-top:0;margin-bottom:-26px}}
+@media(min-width:901px){.tech.tp-fot li{grid-template-columns:clamp(210px,15vw,280px) minmax(0,1fr)}.tech.tp-fot li b{white-space:normal;font-size:clamp(22px,1.6vw,28px);line-height:1.15}}
 /* technologia: cztery bloki z ikonami */
 .tp4{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,4vw,80px)}
 .tp4>li{display:grid;grid-template-columns:clamp(88px,8vw,128px) minmax(0,1fr);gap:clamp(18px,2.2vw,36px);align-items:start;padding:clamp(28px,3vw,44px) 0;border-bottom:1px solid var(--l)}
@@ -596,7 +619,6 @@ a.zdj{cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5 9 3l1.6 4.3-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2L21 15l-.5 2.4A3 3 0 0 1 17.6 20 15 15 0 0 1 4 6.4a3 3 0 0 1 2.6-2.9Z"/></symbol>
 </svg>
-<div class="info-bar"><div class="wrap"><i aria-hidden="true"></i><span><b>Projekt domu bez opłat</b><span class="dl"> - z naszej oferty albo indywidualny</span></span></div></div>
 <header class="top">
  <div class="wrap">
   <a class="logo" href="index.html" aria-label="LIKON - domy z keramzytu, strona główna"><svg class="logo-svg" viewBox="16 38 114 70" role="img" aria-hidden="true">
@@ -612,7 +634,7 @@ a.zdj{cursor:pointer}
    <a href="technologia-praefa.html">Technologia</a>
    <a href="budowa-krok-po-kroku.html">Jak budujemy</a>
    <a href="realizacje.html">Realizacje</a>
-   <a href="pytania-i-odpowiedzi.html">Pytania</a>
+   <a href="pytania-i-odpowiedzi.html">Pytania i odpowiedzi</a>
    <a href="kontakt.html">Kontakt</a>
    <a class="wyc" href="kontakt.html#zapytanie">Zapytaj o wycenę</a>
    <a class="tel" href="tel:+48503781593"><svg><use href="#i-tel"/></svg>503 781 593</a>
@@ -657,17 +679,17 @@ a.zdj{cursor:pointer}
 </section>
 <section class="ciemna b3-s">
  <div class="wrap b3">
-  <div><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h24v32H6Z"/><path d="M12 16h12M12 23h12M12 30h7"/><path d="M42 14 28 34l-5 2 1-5 14-20Z" stroke="#991E3E"/></svg></span><h2>Zmiany w projekcie</h2><p>Każdy dom możemy dostosować do Twoich potrzeb. Możemy zmienić układ funkcjonalny pomieszczeń, sposób ogrzewania, a także wielkość i rodzaj okien. Zależy nam, aby Twój dom odpowiadał Twoim oczekiwaniom.</p></div>
-  <div><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a6 6 0 0 1 12 0Z" /><path d="M1.5 19h15" /><path d="M4.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M2 39v-4a7 7 0 0 1 14 0v4"/><path d="M33 19a6 6 0 0 1 12 0Z" /><path d="M31.5 19h15" /><path d="M34.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M32 39v-4a7 7 0 0 1 14 0v4"/><path d="M18 19a6 6 0 0 1 12 0Z" stroke="#991E3E"/><path d="M16.5 19h15" stroke="#991E3E"/><path d="M19.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M17 39v-4a7 7 0 0 1 14 0v4"/></svg></span><h2>Jedna ekipa montażowa</h2><p>Wszystkie prace związane z montażem ścian, dachu, stropu, stolarki okiennej czy elewacją budynku wykonuje jedna, doświadczona ekipa. Jedynie płytę fundamentową i instalacje wykonują nasi sprawdzeni podwykonawcy, z którymi współpracujemy od wielu lat.</p></div>
-  <div><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="9" width="34" height="32" rx="3"/><path d="M12 5v8M21 5v8M30 5v8M4 17h34"/></g><text x="21" y="33" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="12" fill="#991E3E">4-5</text><circle cx="38" cy="38" r="8" fill="#991E3E"/><path d="M34.5 38l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>Krótki czas budowy</h2><p>Budowa od rozpoczęcia montażu do zakończenia prac zajmuje nam zazwyczaj 4-5 tygodni. Lata doświadczeń pozwoliły nam dopracować każdy etap pracy, dzięki czemu unikamy wielu błędów i niepotrzebnych poprawek.</p></div>
+  <div><span class="ik"><svg viewBox="3.26 3.26 41.47 41.47" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h24v32H6Z"/><path d="M12 16h12M12 23h12M12 30h7"/><path d="M42 14 28 34l-5 2 1-5 14-20Z" stroke="#991E3E"/></svg></span><h2>Zmiany w projekcie</h2><p>Każdy dom możemy dostosować do Twoich potrzeb. Możemy zmienić układ funkcjonalny pomieszczeń, sposób ogrzewania, a także wielkość i rodzaj okien. Zależy nam, aby Twój dom odpowiadał Twoim oczekiwaniom.</p></div>
+  <div><span class="ik"><svg viewBox="-1.6 0.4 51.19 51.19" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a6 6 0 0 1 12 0Z" /><path d="M1.5 19h15" /><path d="M4.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M2 39v-4a7 7 0 0 1 14 0v4"/><path d="M33 19a6 6 0 0 1 12 0Z" /><path d="M31.5 19h15" /><path d="M34.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M32 39v-4a7 7 0 0 1 14 0v4"/><path d="M18 19a6 6 0 0 1 12 0Z" stroke="#991E3E"/><path d="M16.5 19h15" stroke="#991E3E"/><path d="M19.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M17 39v-4a7 7 0 0 1 14 0v4"/></svg></span><h2>Jedna ekipa montażowa</h2><p>Wszystkie prace związane z montażem ścian, dachu, stropu, stolarki okiennej czy elewacją budynku wykonuje jedna, doświadczona ekipa. Jedynie płytę fundamentową i instalacje wykonują nasi sprawdzeni podwykonawcy, z którymi współpracujemy od wielu lat.</p></div>
+  <div><span class="ik"><svg viewBox="1.02 1.52 47.95 47.95" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="9" width="34" height="32" rx="3"/><path d="M12 5v8M21 5v8M30 5v8M4 17h34"/></g><text x="21" y="33" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="12" fill="#991E3E">4-5</text><circle cx="38" cy="38" r="8" fill="#991E3E"/><path d="M34.5 38l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2>Krótki czas budowy</h2><p>Budowa od rozpoczęcia montażu do zakończenia prac zajmuje nam zazwyczaj 4-5 tygodni. Lata doświadczeń pozwoliły nam dopracować każdy etap pracy, dzięki czemu unikamy wielu błędów i niepotrzebnych poprawek.</p></div>
  </div>
 </section>
 <section class="szara" id="zapytanie-sekcja">
- <div class="wrap kontakt">
+ <div class="wrap kontakt k3">
   <div>
    <svg class="dach" viewBox="0 0 84 40" width="84" height="40" aria-hidden="true"><path d="M5 35 43 6" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M46 7.5 79 35" stroke="#991E3E" stroke-width="3.6" stroke-linecap="round" fill="none"/></svg>
    <h2>Zapytaj o Likon 99</h2>
-   <p class="lead">Projekt jest już wybrany w formularzu. Prosimy o kilka słów o działce, doradca oddzwoni i przygotuje wycenę.</p>
+   <p class="lead">Napisz nam kilka słów o planowanej inwestycji, a przygotujemy wycenę dopasowaną do Twoich potrzeb i planów.</p>
    <div class="dane">
     <a href="tel:+48503781593"><span>Dział sprzedaży</span><b>503 781 593</b></a>
     <a href="tel:+48603522204"><span>Dział sprzedaży</span><b>603 522 204</b></a>
@@ -676,25 +698,25 @@ a.zdj{cursor:pointer}
   </div>
    <form id="zapytanie" class="zapytanie" style="background:#fff" novalidate>
     <h3>Zapytanie o projekt Likon 99</h3>
-    <p class="info">Doradca odpowie telefonicznie lub mailowo, zwykle tego samego dnia roboczego.</p>
+    <p class="info">Chętnie odpowiemy na Państwa pytania i pomożemy w wyborze najlepszego rozwiązania.</p>
     <label class="p">Imię i nazwisko lub firma<input type="text" name="imie" autocomplete="name" required></label>
     <label>Telefon<input type="tel" name="tel" autocomplete="tel" required></label>
     <label>E-mail<input type="email" name="email" autocomplete="email"></label>
     <label>Miejsce inwestycji<input type="text" name="miejsce" placeholder="np. miejscowość, gmina"></label>
     <label>Województwo<select name="woj"><option>dolnośląskie</option><option>kujawsko-pomorskie</option><option>lubelskie</option><option>lubuskie</option><option>łódzkie</option><option selected>małopolskie</option><option>mazowieckie</option><option>opolskie</option><option>podkarpackie</option><option>podlaskie</option><option>pomorskie</option><option>śląskie</option><option>świętokrzyskie</option><option>warmińsko-mazurskie</option><option>wielkopolskie</option><option>zachodniopomorskie</option></select></label>
-    <label class="p">Projekt<select name="projekt" id="f-projekt"><option>jeszcze nie wiem / projekt indywidualny</option><option selected>Likon 99</option><option>Likon 100</option><option>Likon 105</option><option>Likon 110</option><option>Likon 115</option><option>Likon 115 Modern</option><option>Likon 116 Modern</option><option>Likon 120</option><option>Likon 120 G</option><option>Likon 125 G</option><option>Likon 130 G</option><option>Likon 120 Modern</option><option>Likon 144 G</option></select></label>
-    <label class="p">Wiadomość<textarea name="wiad" placeholder="Kilka słów o działce, planowanym terminie, zmianach w projekcie"></textarea></label>
+    <label class="p">Projekt<select name="projekt" id="f-projekt"><option>jeszcze nie wiem / projekt indywidualny</option><option selected>Likon 99</option><option>Likon 100</option><option>Likon 105</option><option>Likon 110</option><option>Likon 115</option><option>Likon 115 Modern</option><option>Likon 116 Modern</option><option>Likon 120 Modern</option><option>Likon 120</option><option>Likon 120 G</option><option>Likon 125 G</option><option>Likon 130 G</option><option>Likon 144 G</option></select></label>
+    <label class="p">Wiadomość<textarea name="wiad" placeholder="Kilka słów o działce, zmianach w projekcie czy planowanym ogrzewaniu budynku"></textarea></label>
     <label class="p zgoda" style="flex-direction:row;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" name="zgoda" required style="width:20px;height:20px;flex:none;margin-top:2px"><span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie. Administratorem danych jest LIKON sp. z o.o., szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</span></label>
     <button class="btn" type="submit">Wyślij zapytanie</button>
     <p class="ok" role="status">To podgląd strony: po wdrożeniu formularz będzie wysyłał zapytania na biuro@likon.com.pl, a pytający dostanie potwierdzenie na swój adres.</p>
    </form>
- </div>
- <div class="wrap dor-pp">
-  <h3>Doradcy regionalni</h3>
-  <div class="doradcy-d">
+  <div class="dor-blok">
+   <h3 class="dor-l-h">Doradcy regionalni</h3>
+   <div class="dor-l">
    <div><h3>Mazowieckie</h3><a href="tel:+48530114338">530 114 338</a><a href="mailto:plonsk@likon.com.pl">plonsk@likon.com.pl</a><p>Doradca regionalny LIKON</p></div>
    <div><h3>Śląskie</h3><a href="tel:+48503781593">503 781 593</a><a href="mailto:biuro@likon.com.pl">biuro@likon.com.pl</a><p>Doradca regionalny LIKON</p></div>
    <div><h3>Wielkopolska i Dolny Śląsk</h3><a href="tel:+48508087300">508 087 300</a><a href="mailto:info@likon.com.pl">info@likon.com.pl</a><p>Doradca regionalny LIKON</p></div>
+   </div>
   </div>
  </div>
 </section>

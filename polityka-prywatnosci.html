@@ -549,6 +549,29 @@ a.zdj{cursor:pointer}
 .dm-lista li{grid-template-columns:60px minmax(0,1fr);gap:20px}
 .dm-lista svg{width:56px;height:56px;display:block;justify-self:center}
 @media(max-width:800px){.dach{width:68px;height:33px;margin-bottom:12px}.dm-lista li{grid-template-columns:48px minmax(0,1fr);gap:14px}.dm-lista svg{width:46px;height:46px}}
+/* uwagi 04.12: karty projektów w proporcji wizualizacji (dom nie jest ucinany po bokach) */
+.proj .zdj{aspect-ratio:16/9}
+.proj .zdj img{object-position:50% 60%}
+.siatka.lista .proj .zdj{aspect-ratio:16/9}
+.real .rp{padding:16px 22px 18px;font:700 clamp(17px,1.2vw,19px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+@media(min-width:901px){.kontakt.k3{grid-template-rows:auto 1fr;row-gap:0}.k3>form{grid-column:2;grid-row:1/span 2}.k3>.dor-blok{grid-column:1;grid-row:2}}
+.dor-l-h{font-size:clamp(24px,1.9vw,30px);margin-top:clamp(32px,3vw,44px)}
+.dor-l-p{color:var(--m);margin-top:8px;font-size:17px}
+.dor-l{margin-top:14px;border-top:1px solid var(--l)}
+.dor-l>div{padding:14px 0;border-bottom:1px solid var(--l);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.dor-l h3{font-size:18px;grid-column:1/-1}
+.dor-l a{font-weight:700;color:var(--g);text-decoration:none;font-size:17px}
+.dor-l a:hover{color:var(--k)}
+.dor-l p{display:none}
+@media(max-width:520px){.dor-l>div{grid-template-columns:1fr}}
+/* uwagi 04.12: ikony w jednakowych kołach, ciągła linia etapów, hasła technologii w równej kolumnie */
+.dm-lista li{grid-template-columns:64px minmax(0,1fr)}
+.dm-lista li>svg{width:64px;height:64px;padding:10px;box-sizing:border-box;border-radius:50%;background:var(--tlo)}
+@media(max-width:800px){.dm-lista li{grid-template-columns:52px minmax(0,1fr)}.dm-lista li>svg{width:52px;height:52px;padding:8px}}
+.z7 .ik-k svg,.tp4 .ik-k svg,.etapy .ik-k svg,.por2 .ik-k svg{width:60%;height:60%}
+.etapy>li:not(:last-child) .lew::after{margin-top:0;margin-bottom:calc(-1 * clamp(26px,3vw,40px))}
+@media(max-width:600px){.etapy>li:not(:last-child) .lew::after{margin-top:0;margin-bottom:-26px}}
+@media(min-width:901px){.tech.tp-fot li{grid-template-columns:clamp(210px,15vw,280px) minmax(0,1fr)}.tech.tp-fot li b{white-space:normal;font-size:clamp(22px,1.6vw,28px);line-height:1.15}}
 /* technologia: cztery bloki z ikonami */
 .tp4{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,4vw,80px)}
 .tp4>li{display:grid;grid-template-columns:clamp(88px,8vw,128px) minmax(0,1fr);gap:clamp(18px,2.2vw,36px);align-items:start;padding:clamp(28px,3vw,44px) 0;border-bottom:1px solid var(--l)}
@@ -596,7 +619,6 @@ a.zdj{cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5 9 3l1.6 4.3-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2L21 15l-.5 2.4A3 3 0 0 1 17.6 20 15 15 0 0 1 4 6.4a3 3 0 0 1 2.6-2.9Z"/></symbol>
 </svg>
-<div class="info-bar"><div class="wrap"><i aria-hidden="true"></i><span><b>Projekt domu bez opłat</b><span class="dl"> - z naszej oferty albo indywidualny</span></span></div></div>
 <header class="top">
  <div class="wrap">
   <a class="logo" href="index.html" aria-label="LIKON - domy z keramzytu, strona główna"><svg class="logo-svg" viewBox="16 38 114 70" role="img" aria-hidden="true">
@@ -612,7 +634,7 @@ a.zdj{cursor:pointer}
    <a href="technologia-praefa.html">Technologia</a>
    <a href="budowa-krok-po-kroku.html">Jak budujemy</a>
    <a href="realizacje.html">Realizacje</a>
-   <a href="pytania-i-odpowiedzi.html">Pytania</a>
+   <a href="pytania-i-odpowiedzi.html">Pytania i odpowiedzi</a>
    <a href="kontakt.html">Kontakt</a>
    <a class="wyc" href="kontakt.html#zapytanie">Zapytaj o wycenę</a>
    <a class="tel" href="tel:+48503781593"><svg><use href="#i-tel"/></svg>503 781 593</a>

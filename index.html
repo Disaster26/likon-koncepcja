@@ -550,6 +550,29 @@ a.zdj{cursor:pointer}
 .dm-lista li{grid-template-columns:60px minmax(0,1fr);gap:20px}
 .dm-lista svg{width:56px;height:56px;display:block;justify-self:center}
 @media(max-width:800px){.dach{width:68px;height:33px;margin-bottom:12px}.dm-lista li{grid-template-columns:48px minmax(0,1fr);gap:14px}.dm-lista svg{width:46px;height:46px}}
+/* uwagi 04.12: karty projektów w proporcji wizualizacji (dom nie jest ucinany po bokach) */
+.proj .zdj{aspect-ratio:16/9}
+.proj .zdj img{object-position:50% 60%}
+.siatka.lista .proj .zdj{aspect-ratio:16/9}
+.real .rp{padding:16px 22px 18px;font:700 clamp(17px,1.2vw,19px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+@media(min-width:901px){.kontakt.k3{grid-template-rows:auto 1fr;row-gap:0}.k3>form{grid-column:2;grid-row:1/span 2}.k3>.dor-blok{grid-column:1;grid-row:2}}
+.dor-l-h{font-size:clamp(24px,1.9vw,30px);margin-top:clamp(32px,3vw,44px)}
+.dor-l-p{color:var(--m);margin-top:8px;font-size:17px}
+.dor-l{margin-top:14px;border-top:1px solid var(--l)}
+.dor-l>div{padding:14px 0;border-bottom:1px solid var(--l);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.dor-l h3{font-size:18px;grid-column:1/-1}
+.dor-l a{font-weight:700;color:var(--g);text-decoration:none;font-size:17px}
+.dor-l a:hover{color:var(--k)}
+.dor-l p{display:none}
+@media(max-width:520px){.dor-l>div{grid-template-columns:1fr}}
+/* uwagi 04.12: ikony w jednakowych kołach, ciągła linia etapów, hasła technologii w równej kolumnie */
+.dm-lista li{grid-template-columns:64px minmax(0,1fr)}
+.dm-lista li>svg{width:64px;height:64px;padding:10px;box-sizing:border-box;border-radius:50%;background:var(--tlo)}
+@media(max-width:800px){.dm-lista li{grid-template-columns:52px minmax(0,1fr)}.dm-lista li>svg{width:52px;height:52px;padding:8px}}
+.z7 .ik-k svg,.tp4 .ik-k svg,.etapy .ik-k svg,.por2 .ik-k svg{width:60%;height:60%}
+.etapy>li:not(:last-child) .lew::after{margin-top:0;margin-bottom:calc(-1 * clamp(26px,3vw,40px))}
+@media(max-width:600px){.etapy>li:not(:last-child) .lew::after{margin-top:0;margin-bottom:-26px}}
+@media(min-width:901px){.tech.tp-fot li{grid-template-columns:clamp(210px,15vw,280px) minmax(0,1fr)}.tech.tp-fot li b{white-space:normal;font-size:clamp(22px,1.6vw,28px);line-height:1.15}}
 /* technologia: cztery bloki z ikonami */
 .tp4{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,4vw,80px)}
 .tp4>li{display:grid;grid-template-columns:clamp(88px,8vw,128px) minmax(0,1fr);gap:clamp(18px,2.2vw,36px);align-items:start;padding:clamp(28px,3vw,44px) 0;border-bottom:1px solid var(--l)}
@@ -597,7 +620,6 @@ a.zdj{cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5 9 3l1.6 4.3-2 1.4a12 12 0 0 0 6.7 6.7l1.4-2L21 15l-.5 2.4A3 3 0 0 1 17.6 20 15 15 0 0 1 4 6.4a3 3 0 0 1 2.6-2.9Z"/></symbol>
 </svg>
-<div class="info-bar"><div class="wrap"><i aria-hidden="true"></i><span><b>Projekt domu bez opłat</b><span class="dl"> - z naszej oferty albo indywidualny</span></span></div></div>
 <header class="top">
  <div class="wrap">
   <a class="logo" href="index.html" aria-label="LIKON - domy z keramzytu, strona główna"><svg class="logo-svg" viewBox="16 38 114 70" role="img" aria-hidden="true">
@@ -613,7 +635,7 @@ a.zdj{cursor:pointer}
    <a href="technologia-praefa.html">Technologia</a>
    <a href="budowa-krok-po-kroku.html">Jak budujemy</a>
    <a href="realizacje.html">Realizacje</a>
-   <a href="pytania-i-odpowiedzi.html">Pytania</a>
+   <a href="pytania-i-odpowiedzi.html">Pytania i odpowiedzi</a>
    <a href="kontakt.html">Kontakt</a>
    <a class="wyc" href="kontakt.html#zapytanie">Zapytaj o wycenę</a>
    <a class="tel" href="tel:+48503781593"><svg><use href="#i-tel"/></svg>503 781 593</a>
@@ -652,7 +674,7 @@ a.zdj{cursor:pointer}
      <div class="cmp jedno">
       <img class="r" src="img/p120m-1-duze.webp" srcset="img/p120m-1-960.webp 960w, img/p120m-1-duze.webp 1600w" sizes="(max-width: 900px) 92vw, 56vw" width="1600" height="893" alt="Likon 120 Modern - wizualizacja domu" loading="lazy">
      </div>
-     <p class="cmp-p">Wizualizacja projektu Likon 120 Modern, 120,2 m², salon + 4 sypialnie.</p>
+     <p class="cmp-p">Wizualizacja projektu Likon 120 Modern</p>
     </div>
    </div>
   </div>
@@ -668,9 +690,9 @@ a.zdj{cursor:pointer}
    <a class="btn g" href="budowa-krok-po-kroku.html">Budowa krok po kroku</a>
   </div>
   <ol class="et3">
-   <li><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31 24 23l19 8-19 8Z"/><path d="M5 31v3l19 8 19-8v-3"/><path d="M13 21v9M24 15v9M35 21v9M24 29v6" stroke="#991E3E"/></svg></span><h3>Płyta fundamentowa</h3><span class="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>1 tydzień</span></li>
-   <li><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4v6" stroke="#991E3E"/><circle cx="24" cy="12" r="2.5" stroke="#991E3E"/><path d="M24 14 10 24M24 14l14 10" stroke="#991E3E"/><path d="M8 25h32v17H8Z"/><path d="M14 42V32h7v10M27 31h8v6h-8Z"/></svg></span><h3>Montaż domu</h3><p>(ściany, dach, strop, instalacje, stolarka)</p><span class="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>2 tygodnie</span></li>
-   <li><span class="ik"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 24 9l20 15" /><path d="M34 12h4v8"/><path d="M9 21v21h30V21"/><path d="M14 27h8v6h-8ZM28 30h6v12h-6Z"/></svg></span><h3>Elewacja</h3><p>(styropian, tynk, podbitka)</p><span class="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>2 tygodnie</span></li>
+   <li><span class="ik"><svg viewBox="2.18 6.68 43.63 43.63" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 31 24 23l19 8-19 8Z"/><path d="M5 31v3l19 8 19-8v-3"/><path d="M13 21v9M24 15v9M35 21v9M24 29v6" stroke="#991E3E"/></svg></span><h3>Płyta fundamentowa</h3><span class="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>1 tydzień</span></li>
+   <li><span class="ik"><svg viewBox="2.18 1.18 43.63 43.63" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4v6" stroke="#991E3E"/><circle cx="24" cy="12" r="2.5" stroke="#991E3E"/><path d="M24 14 10 24M24 14l14 10" stroke="#991E3E"/><path d="M8 25h32v17H8Z"/><path d="M14 42V32h7v10M27 31h8v6h-8Z"/></svg></span><h3>Montaż domu</h3><p>(ściany, dach, strop, instalacje, stolarka)</p><span class="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>2 tygodnie</span></li>
+   <li><span class="ik"><svg viewBox="1.1 2.6 45.79 45.79" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 24 9l20 15" /><path d="M34 12h4v8"/><path d="M9 21v21h30V21"/><path d="M14 27h8v6h-8ZM28 30h6v12h-6Z"/></svg></span><h3>Elewacja</h3><p>(styropian, tynk, podbitka)</p><span class="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>2 tygodnie</span></li>
   </ol>
  </div>
 </section>
@@ -724,14 +746,14 @@ a.zdj{cursor:pointer}
  <div class="wrap dm">
   <div class="dm-l"><h2>Dlaczego <span>my?</span></h2></div>
   <ul class="dm-lista">
-    <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="10" r="5"/><circle cx="33" cy="10" r="5"/><path d="M6 42V30a9 9 0 0 1 14.5-7"/><path d="M42 31v-1a9 9 0 0 0-14.5-7"/><circle cx="24" cy="26" r="4"/><path d="M16 43v-3a8 8 0 0 1 14-5.3"/><path d="M38.5 46l-5.4-5.2a3.4 3.4 0 0 1 5.4-4.1 3.4 3.4 0 0 1 5.4 4.1Z" stroke="#991E3E"/></svg><p>Jesteśmy firmą rodzinną.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="9" width="36" height="34" rx="3"/><path d="M15 5v8M24 5v8M33 5v8M6 17h36"/></g><text x="24" y="36" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="16" fill="#991E3E">12</text></svg><p>Budujemy dla was od 12 lat.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="31" height="32" rx="2"/><path d="M4 16a5 5 0 0 1 5-5"/><path d="M11 36v-9l8.5-6.5L28 27v9Z" stroke="#991E3E"/><path d="M17 36v-5h5v5" stroke="#991E3E"/><path d="M44 6 31.5 24l-4.5 2 .8-4.8L40.3 3.3Z"/></svg><p>Do każdego projektu podchodzimy indywidualnie.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a6 6 0 0 1 12 0Z" /><path d="M1.5 19h15" /><path d="M4.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M2 39v-4a7 7 0 0 1 14 0v4"/><path d="M33 19a6 6 0 0 1 12 0Z" /><path d="M31.5 19h15" /><path d="M34.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M32 39v-4a7 7 0 0 1 14 0v4"/><path d="M18 19a6 6 0 0 1 12 0Z" stroke="#991E3E"/><path d="M16.5 19h15" stroke="#991E3E"/><path d="M19.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M17 39v-4a7 7 0 0 1 14 0v4"/></svg><p>Od lat zatrudniamy tych samych pracowników.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 26l6-5 5 2.5 4-2.5 5 1 6 5-8 7-3.5-2.5-3.5 2.5-5.5-4Z"/><circle cx="24" cy="24" r="19" stroke="#991E3E"/><path d="M10.6 10.6l26.8 26.8" stroke="#991E3E"/></svg><p>Nie korzystamy z lokalnych podwykonawców.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a12 12 0 0 1 24 0Z" stroke="#991E3E"/><path d="M8 19h32" stroke="#991E3E"/><path d="M22 7h4v6" stroke="#991E3E"/><path d="M16 43 32 27M32 43 16 27"/><circle cx="14" cy="25" r="3"/><circle cx="34" cy="25" r="3"/></svg><p>Większość prac na budowie wykonuje ta sama ekipa.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="9" width="34" height="32" rx="3"/><path d="M12 5v8M21 5v8M30 5v8M4 17h34"/></g><text x="21" y="33" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="12" fill="#991E3E">4-5</text><circle cx="38" cy="38" r="8" fill="#991E3E"/><path d="M34.5 38l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Od momentu rozpoczęcia montażu większość inwestycji kończymy w 4-5 tygodni.</p></li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3l3.5 2.5 4.3-.2 1.6 4 3.6 2.4-.9 4.2 1.6 4-3 3.1-.5 4.3-4.2 1.1-2.7 3.3-3.3-2.7-4.2-1.1-.5-4.3-3-3.1 1.6-4-.9-4.2 3.6-2.4 1.6-4 4.3.2Z"/><path d="M24 11l2 4.2 4.5.5-3.4 3 1 4.4-4.1-2.3-4.1 2.3 1-4.4-3.4-3 4.5-.5Z" stroke="#991E3E"/><path d="M17 31l-5 14 6-3 4 4 2-11M31 31l5 14-6-3-4 4-2-11" stroke="#991E3E"/></svg><p>Mamy duże doświadczenie i małą usterkowość.</p></li>
+    <li><svg viewBox="1.79 2.06 46.87 46.87" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="10" r="5"/><circle cx="33" cy="10" r="5"/><path d="M6 42V30a9 9 0 0 1 14.5-7"/><path d="M42 31v-1a9 9 0 0 0-14.5-7"/><circle cx="24" cy="26" r="4"/><path d="M16 43v-3a8 8 0 0 1 14-5.3"/><path d="M38.5 46l-5.4-5.2a3.4 3.4 0 0 1 5.4-4.1 3.4 3.4 0 0 1 5.4 4.1Z" stroke="#991E3E"/></svg><p>Jesteśmy firmą rodzinną.</p></li>
+    <li><svg viewBox="2.18 2.18 43.63 43.63" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="9" width="36" height="34" rx="3"/><path d="M15 5v8M24 5v8M33 5v8M6 17h36"/></g><text x="24" y="36" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="16" fill="#991E3E">12</text></svg><p>Budujemy dla was od 12 lat.</p></li>
+    <li><svg viewBox="1.1 0.25 45.79 45.79" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="31" height="32" rx="2"/><path d="M4 16a5 5 0 0 1 5-5"/><path d="M11 36v-9l8.5-6.5L28 27v9Z" stroke="#991E3E"/><path d="M17 36v-5h5v5" stroke="#991E3E"/><path d="M44 6 31.5 24l-4.5 2 .8-4.8L40.3 3.3Z"/></svg><p>Do każdego projektu podchodzimy indywidualnie.</p></li>
+    <li><svg viewBox="-1.6 0.4 51.19 51.19" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a6 6 0 0 1 12 0Z" /><path d="M1.5 19h15" /><path d="M4.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M2 39v-4a7 7 0 0 1 14 0v4"/><path d="M33 19a6 6 0 0 1 12 0Z" /><path d="M31.5 19h15" /><path d="M34.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M32 39v-4a7 7 0 0 1 14 0v4"/><path d="M18 19a6 6 0 0 1 12 0Z" stroke="#991E3E"/><path d="M16.5 19h15" stroke="#991E3E"/><path d="M19.4 21a4.6 4.6 0 0 0 9.2 0"/><path d="M17 39v-4a7 7 0 0 1 14 0v4"/></svg><p>Od lat zatrudniamy tych samych pracowników.</p></li>
+    <li><svg viewBox="2.18 2.18 43.63 43.63" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 26l6-5 5 2.5 4-2.5 5 1 6 5-8 7-3.5-2.5-3.5 2.5-5.5-4Z"/><circle cx="24" cy="24" r="19" stroke="#991E3E"/><path d="M10.6 10.6l26.8 26.8" stroke="#991E3E"/></svg><p>Nie korzystamy z lokalnych podwykonawców.</p></li>
+    <li><svg viewBox="3.26 4.26 41.47 41.47" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19a12 12 0 0 1 24 0Z" stroke="#991E3E"/><path d="M8 19h32" stroke="#991E3E"/><path d="M22 7h4v6" stroke="#991E3E"/><path d="M16 43 32 27M32 43 16 27"/><circle cx="14" cy="25" r="3"/><circle cx="34" cy="25" r="3"/></svg><p>Większość prac na budowie wykonuje ta sama ekipa.</p></li>
+    <li><svg viewBox="1.02 1.52 47.95 47.95" aria-hidden="true"><g fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="9" width="34" height="32" rx="3"/><path d="M12 5v8M21 5v8M30 5v8M4 17h34"/></g><text x="21" y="33" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="12" fill="#991E3E">4-5</text><circle cx="38" cy="38" r="8" fill="#991E3E"/><path d="M34.5 38l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Od momentu rozpoczęcia montażu większość inwestycji kończymy w 4-5 tygodni.</p></li>
+    <li><svg viewBox="0.33 -0.02 49.03 49.03" aria-hidden="true" fill="none" stroke="#1B2654" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3l3.5 2.5 4.3-.2 1.6 4 3.6 2.4-.9 4.2 1.6 4-3 3.1-.5 4.3-4.2 1.1-2.7 3.3-3.3-2.7-4.2-1.1-.5-4.3-3-3.1 1.6-4-.9-4.2 3.6-2.4 1.6-4 4.3.2Z"/><path d="M24 11l2 4.2 4.5.5-3.4 3 1 4.4-4.1-2.3-4.1 2.3 1-4.4-3.4-3 4.5-.5Z" stroke="#991E3E"/><path d="M17 31l-5 14 6-3 4 4 2-11M31 31l5 14-6-3-4 4-2-11" stroke="#991E3E"/></svg><p>Mamy duże doświadczenie i małą usterkowość.</p></li>
   </ul>
  </div>
 </section>
