@@ -422,6 +422,18 @@ a.zdj{cursor:pointer}
 .real .opinia .zdj{aspect-ratio:auto}
 .real .opinia .zdj img{height:auto}
 @media(max-width:900px){.real{grid-template-columns:1fr}}
+/* realizacje 05.12: zdjęcia od klienta, pełny kadr (bez przycinania) */
+.rgal{columns:3 340px;column-gap:clamp(18px,2vw,30px);margin-top:44px}
+.rgal .rf{break-inside:avoid;display:block}
+.rf{margin:0 0 clamp(18px,2vw,30px);background:var(--tlo);border-radius:3px;overflow:hidden}
+.rf button{display:block;padding:0;border:0;width:100%;background:var(--l);cursor:zoom-in}
+.rf img{display:block;width:100%;height:auto;pointer-events:none}
+.rf figcaption{padding:14px 20px 16px;font:700 clamp(16px,1.1vw,18px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+.rf figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:2px;text-underline-offset:4px}
+.rgal-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-top:36px;align-items:start}
+.rgal-p .rf{margin:0}
+@media(max-width:1000px){.rgal-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rgal-p{grid-template-columns:1fr}}
 .pas-cta{background:var(--tlo);padding:clamp(48px,5vw,80px) 0}
 .pas-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .pas-cta h2{font-size:clamp(26px,2.4vw,40px);max-width:20em}
@@ -702,6 +714,15 @@ img.ikp{display:block;object-fit:contain;max-width:none}
   <div><span class="ik"><img class="ikp" src="img/ik/dm7.png" width="155" height="114" alt="" loading="lazy" decoding="async"></span><h2>Krótki czas budowy</h2><p>Budowa od rozpoczęcia montażu do zakończenia prac zajmuje nam zazwyczaj 4-5 tygodni. Lata doświadczeń pozwoliły nam dopracować każdy etap pracy, dzięki czemu unikamy wielu błędów i niepotrzebnych poprawek.</p></div>
  </div>
 </section>
+<section>
+ <div class="wrap">
+  <div class="naglowek"><div><svg class="dach" viewBox="0 0 84 40" width="84" height="40" aria-hidden="true"><path d="M5 35 43 6" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M46 7.5 79 35" stroke="#991E3E" stroke-width="3.6" stroke-linecap="round" fill="none"/></svg><h2>Likon 125 G - zrealizowane domy</h2></div><a class="btn g" href="realizacje.html">Wszystkie realizacje</a></div>
+  <p class="lead">Domy, które zbudowaliśmy według tego projektu.</p>
+  <div class="rgal-p" data-zgl="[{&quot;src&quot;: &quot;img/r/r08-1600.webp&quot;, &quot;alt&quot;: &quot;Dom zbudowany przez LIKON według projektu Likon 125 G&quot;}]">
+   <figure class="rf"><button type="button" data-zg="1" data-i="0" aria-label="Powiększ zdjęcie: Dom zbudowany przez LIKON według projektu Likon 125 G"><img src="img/r/r08-800.webp" srcset="img/r/r08-800.webp 800w, img/r/r08-1600.webp 1600w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 31vw" width="800" height="451" alt="Dom zbudowany przez LIKON według projektu Likon 125 G" loading="lazy"></button><figcaption>Realizacja według projektu Likon 125 G</figcaption></figure>
+  </div>
+ </div>
+</section>
 <section class="szara" id="zapytanie-sekcja">
  <div class="wrap kontakt k3">
   <div>
@@ -801,6 +822,6 @@ img.ikp{display:block;object-fit:contain;max-width:none}
 <div class="cookies" id="cookies" hidden role="region" aria-label="Pliki cookies"><p>Używamy plików cookies niezbędnych do działania strony. Za Państwa zgodą także statystyk i mapy Google. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</p><button class="btn g" type="button" data-cookies="tak">Akceptuję</button><button class="btn o" type="button" data-cookies="nie">Tylko niezbędne</button></div>
 <script>try{if(false&&!localStorage.getItem('likon-cookies'))document.getElementById('cookies').hidden=false}catch(e){if(false)document.getElementById('cookies').hidden=false}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://likon.com.pl/"}, {"@type": "ListItem", "position": 2, "name": "Projekty i ceny", "item": "https://likon.com.pl/projekty.html"}, {"@type": "ListItem", "position": 3, "name": "Likon 125 G", "item": "https://likon.com.pl/projekt-likon-125-g.html"}]}</script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=0512"></script>
 </body>
 </html>

@@ -422,6 +422,18 @@ a.zdj{cursor:pointer}
 .real .opinia .zdj{aspect-ratio:auto}
 .real .opinia .zdj img{height:auto}
 @media(max-width:900px){.real{grid-template-columns:1fr}}
+/* realizacje 05.12: zdjęcia od klienta, pełny kadr (bez przycinania) */
+.rgal{columns:3 340px;column-gap:clamp(18px,2vw,30px);margin-top:44px}
+.rgal .rf{break-inside:avoid;display:block}
+.rf{margin:0 0 clamp(18px,2vw,30px);background:var(--tlo);border-radius:3px;overflow:hidden}
+.rf button{display:block;padding:0;border:0;width:100%;background:var(--l);cursor:zoom-in}
+.rf img{display:block;width:100%;height:auto;pointer-events:none}
+.rf figcaption{padding:14px 20px 16px;font:700 clamp(16px,1.1vw,18px)/1.35 Archivo,"Archivo fb",Arial,sans-serif;font-stretch:106%;color:var(--g)}
+.rf figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:2px;text-underline-offset:4px}
+.rgal-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-top:36px;align-items:start}
+.rgal-p .rf{margin:0}
+@media(max-width:1000px){.rgal-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rgal-p{grid-template-columns:1fr}}
 .pas-cta{background:var(--tlo);padding:clamp(48px,5vw,80px) 0}
 .pas-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .pas-cta h2{font-size:clamp(26px,2.4vw,40px);max-width:20em}
@@ -729,6 +741,6 @@ img.ikp{display:block;object-fit:contain;max-width:none}
 <div class="cookies" id="cookies" hidden role="region" aria-label="Pliki cookies"><p>Używamy plików cookies niezbędnych do działania strony. Za Państwa zgodą także statystyk i mapy Google. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</p><button class="btn g" type="button" data-cookies="tak">Akceptuję</button><button class="btn o" type="button" data-cookies="nie">Tylko niezbędne</button></div>
 <script>try{if(false&&!localStorage.getItem('likon-cookies'))document.getElementById('cookies').hidden=false}catch(e){if(false)document.getElementById('cookies').hidden=false}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "LIKON sp. z o.o.", "url": "https://likon.com.pl/", "telephone": "+48503781593", "email": "biuro@likon.com.pl", "image": "https://likon.com.pl/img/hero-1280.webp", "address": {"@type": "PostalAddress", "addressLocality": "Kraków", "addressCountry": "PL"}, "sameAs": ["https://www.facebook.com/likondomy"], "description": "Parterowe domy z prefabrykatów keramzytowych w systemie Praefa. Projekt bez opłat, jedna ekipa od płyty fundamentowej po instalacje."}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://likon.com.pl/"}, {"@type": "ListItem", "position": 2, "name": "Kontakt i doradcy", "item": "https://likon.com.pl/kontakt.html"}]}]</script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=0512"></script>
 </body>
 </html>
